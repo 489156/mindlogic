@@ -40,7 +40,10 @@ for(const path of await names(site)){
 }
 if(track==='internal') assert(files[0].bytes<=(await json(join(project,'deploy/policy.json'))).maxBytes,'단일 파일 용량 한도를 초과했습니다.');
 else assert(files.every(f=>/^site\/(index\.html|toolkit\.json|web\.config|assets\/[\w.-]+\.(js|css))$/.test(f.path)),'운영 파일 허용 목록 위반');
-let revision=process.env.GITHUB_SHA;
-if(!revision){try{revision=execFileSync('git',['diff','--quiet','HEAD'],{cwd:root,stdio:'ignore'})&&execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();}catch{revision='working-copy';}}
+let revision=process.env.GITHUB_SHA||null;
+if(!revision){try{
+  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
+  if(!git('status','--porcelain'))revision=git('rev-parse','HEAD');
+}catch{ /* An unpacked source folder has no verifiable commit. */ }}
 // Local builds without CI provenance must never be mistaken for a signed release.
 await writeFile(join(out,'manifest.json'),JSON.stringify({track,source:process.env.GITHUB_SHA||'local-working-copy',commit:revision||null,entry:folder+'/index.html',files},null,2)+'\n');

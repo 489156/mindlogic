@@ -29,19 +29,20 @@ try {
   const resp=await page.goto(url);
   if(!offline){assert.equal(resp.status(),200);for(const [k,v] of Object.entries(policy))assert.equal(await resp.headerValue(k),v);}
   await page.waitForFunction(n=>document.querySelectorAll('details').length===n,source.length);
-  const bySearch=page.getByLabel('이름·용도 검색');const testName=offline?'vite-plugin-singlefile':'Rollup Plugin Visualizer';
-  await bySearch.fill(testName);assert.equal(await page.locator('details').count(),1);
-  await page.locator('summary').focus();await page.keyboard.press('Enter');await page.locator('details[open] .detail').waitFor();
+  const bySearch=page.getByLabel('이름·용도 검색'),testName=source[0].name,stage=source.at(-1).stage;
+  const matches=source.filter(t=>[t.name,t.stage,t.use,t.limit,t.status].join(' ').toLocaleLowerCase('ko').includes(testName.trim().toLocaleLowerCase('ko')));
+  await bySearch.fill(testName);assert.equal(await page.locator('details').count(),matches.length);
+  await page.locator('summary').first().focus();await page.keyboard.press('Enter');await page.locator('details[open] .detail').waitFor();
   if(offline)assert.equal(await page.locator('a[href^="http"]').count(),0);
-  else assert.equal(await page.locator('details a').getAttribute('href'),source.find(t=>t.name===testName).url);
+  else assert.equal(await page.locator('details[open] a').getAttribute('href'),source[0].url);
   await bySearch.fill('없는도구-393');await page.getByText('일치하는 도구가 없어요.',{exact:false}).waitFor();
   await page.getByRole('button',{name:'검색 초기화'}).click();assert.equal(await bySearch.evaluate(e=>e===document.activeElement),true);
-  await page.getByLabel('적용 단계').selectOption('검증');assert.equal(await page.locator('details').count(),source.filter(t=>t.stage==='검증').length);
+  await page.getByLabel('적용 단계').selectOption(stage);assert.equal(await page.locator('details').count(),source.filter(t=>t.stage===stage).length);
   await page.locator('summary').first().click();
   if(!offline){
-    serving.fail(true);await page.reload();await page.getByRole('alert').waitFor();await bySearch.fill('Vite');
-    serving.fail(false);await page.getByRole('button',{name:'목록 다시 읽기'}).click();await page.waitForFunction(()=>document.querySelectorAll('details').length===1);
-    assert.equal(await bySearch.inputValue(),'Vite');await page.getByRole('button',{name:'검색 초기화'}).click();await page.locator('summary').first().click();
+    serving.fail(true);await page.reload();await page.getByRole('alert').waitFor();await bySearch.fill(testName);
+    serving.fail(false);await page.getByRole('button',{name:'목록 다시 읽기'}).click();await page.waitForFunction(n=>document.querySelectorAll('details').length===n,matches.length);
+    assert.equal(await bySearch.inputValue(),testName);await page.getByRole('button',{name:'검색 초기화'}).click();await page.locator('summary').first().click();
   }
   await page.setViewportSize({width:375,height:800});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'작은 화면에서 가로 잘림');
   const appCspErrors=await page.evaluate(()=>window.__policyErrors);
