@@ -1,0 +1,8 @@
+[
+ {"name":"grill-me · grilling","stage":"기획","status":"지침 적용","use":"단일 사용자 여부와 파일 반입·실행 조건을 내부망 작업 지침의 첫 질문으로 사용해요.","limit":"시작 파일만 제공하면 질문 본문이 빠져요. 자동 호출 대신 실제 절차를 읽어요.","source":"Matt Pocock · S001/S002"},
+ {"name":"Ponytail","stage":"구현","status":"지침 적용","use":"검색과 항목 펼치기는 브라우저 기본 입력과 details 요소를 사용해요.","limit":"단순화해도 키보드 조작과 오류 안내는 제거하지 않아요.","source":"DietrichGebert · S009"},
+ {"name":"vite-plugin-singlefile","stage":"패키징","status":"빌드 적용","use":"CSS·JS·도구 목록을 반입할 HTML 한 개에 담아요.","limit":"추가 이미지·Worker·WASM을 넣었다면 파일 수와 오프라인 최초 실행을 다시 검사해요.","source":"richardtallent · vite-plugin-singlefile"},
+ {"name":"Playwright","stage":"검증","status":"자동 검사","use":"새 브라우저 환경에서 통신을 끊은 다음 파일을 열고 검색·필터·초기화를 검사해요.","limit":"회사 관리형 PC의 파일 정책까지 검증한 것은 아니에요.","source":"Microsoft · Playwright"},
+ {"name":"axe-core","stage":"검증","status":"자동 검사","use":"배포본에서 열린 항목의 레이블·대비 등 자동 검사 항목을 확인해요.","limit":"스크린리더와 실제 한글 조합 입력은 회사 PC에서 별도로 시험해요.","source":"Deque Systems · axe-core"},
+ {"name":"TiddlyWiki","stage":"구현","status":"대안","use":"검색기보다 편집 가능한 사내 매뉴얼이 필요할 때 검토해요.","limit":"이 안내서에 포함된 엔진은 아니에요. 변경된 HTML 사본의 원본 관리가 필요해요.","source":"TiddlyWiki · 기존 오프라인 왕복 시험"}
+]

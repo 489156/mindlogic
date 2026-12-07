@@ -1,0 +1,6 @@
+{
+  "entry": "index.html",
+  "maxBytes": 131072,
+  "allowedRuntimeFiles": ["index.html"],
+  "allowedNetworkRequests": 0
+}
