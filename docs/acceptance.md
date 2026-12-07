@@ -14,7 +14,14 @@
 
 Actions에서 같은 실행 번호의 `manifest.json`과 `evidence-…/check.json`을 대조한다. 성공한 PR 빌드의 SHA는 테스트된 병합 참조일 수 있다. 최종 전달본은 `master`를 선택한 실행으로 다시 만든다. 현장 인수자는 `트랙 / 원본 커밋·파일 지문 / PC·브라우저 / 시험 ID / 관측값 / 담당·일시 / 보류·롤백`을 채운다. 자동 통과는 게시 또는 반입 승인이 아니다.
 
-**첫 구축 실측(2026-12-07):** Linux Chromium 153.0.8010.12에서 내부망 6개 항목의 최초 조회·편집본 HTML/JSON 왕복·HTTP(S) 및 WebSocket 요청 0건, 외부망 8개 항목의 HTTPS 하위 경로 조회·503 후 복구·외부 출처 자동 요청 0건을 확인했다. 두 화면에서 지정 axe 규칙 위반은 0건이었다. 두 워크플로는 actionlint 1.7.12 정적 검사를 통과했다. [최초 Windows 실행](https://github.com/489156/mindlogic/actions/runs/47917732139)은 계정 결제 또는 지출 한도 사유로 **실행 단계 0개**였다. 이 기록은 Windows Edge 합격 판정이 아니며, 최신 실행 여부는 [PR의 Checks](https://github.com/489156/mindlogic/pull/2/checks)에서 확인한다.
+### 첫 인수 결과
+
+| 실행 환경 및 근거 | 내부망 | 외부망 |
+|---|---|---|
+| [GitHub Actions · Windows Edge 158.0.4370.45 · 재실행 2회차](https://github.com/489156/mindlogic/actions/runs/47918254547/attempts/2) | **통과.** 새 오프라인 환경에서 목록 6개 조회, HTTP(S)·WebSocket 요청 0건. 편집기에서 저장한 HTML 재열기 및 JSON 원문 일치. | **통과.** HTTPS 하위 경로에서 목록 8개 조회, 503 후 재시도 복구. 자체 HTTP(S) 요청 9건, 제3자 요청·WebSocket 0건. |
+| Linux Chromium 153.0.8010.12 · 로컬 교차 시험 | 단일 파일 첫 실행, 목록 편집·저장·재열기 통과 | HTTPS 하위 경로 조회 및 목록 오류 복구 통과 |
+
+Windows 결과는 각 `evidence-…-47918254547-2`의 `check.json`에서 확인했다. 두 트랙 모두 미처리 오류와 검사한 axe 규칙 위반은 0건이었다. 두 워크플로는 actionlint 1.7.12 정적 검사를 통과했다. [첫 Windows 시도](https://github.com/489156/mindlogic/actions/runs/47917732139)는 결제 또는 지출 한도 사유로 실행되지 않았으며, 저장소 공개 전환 후 위 재실행이 성공했다. 이 판정은 원격 Windows 실행기 기준이다. 사내 관리형 PC의 정책과 실제 운영 사이트는 별도 인수 대상이다.
 
 ## 확장형 업무 도구의 기존 반입 기준
 

@@ -26,6 +26,8 @@
 
 **적용 범위와 근거:** [도구 → 적용 파일 → 시험 → 원문 대응표](docs/toolchain.md) · [두 트랙 인수·증거 기록](docs/acceptance.md).
 
+**Windows 검증:** [Edge에서 두 트랙 모두 통과한 실행](https://github.com/489156/mindlogic/actions/runs/47918254547/attempts/2). 내부망은 통신 없이 편집본을 다시 열었고, 외부망은 HTTPS 목록 요청이 실패한 뒤 재시도로 복구했다. 실행 결과와 배포 ZIP은 해당 실행의 **Artifacts**에서 확인한다.
+
 ## 저장소 구조
 
 ```text
