@@ -1,0 +1,9 @@
+node_modules
+tracks/*/deploy/out/
+evidence/
+authoring/
+.env*
+!.env.example
+*.pfx
+*.pem
+*.key

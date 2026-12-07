@@ -1,0 +1,63 @@
+name: 두 트랙 검증 및 패키징
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 배포본을 만들 트랙
+        type: choice
+        required: true
+        default: both
+        options: [both, internal, external]
+permissions:
+  contents: read
+jobs:
+  package:
+    name: ${{ matrix.track }} · Windows Edge
+    runs-on: windows-2025
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        track: ${{ fromJSON(inputs.track == 'internal' && '["internal"]' || inputs.track == 'external' && '["external"]' || '["internal","external"]') }}
+    env:
+      RELEASE_TRACK: ${{ matrix.track }}
+      BROWSER_CHANNEL: msedge
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 고정한 개발 도구 설치
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: 선택한 배포본 만들기
+        run: npm run "build:$env:RELEASE_TRACK"
+      - name: 최종 파일에서 기능·접근성·해시 검증
+        run: npm run "check:$env:RELEASE_TRACK"
+      - name: 검수 근거 보관
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: evidence-${{ matrix.track }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/${{ matrix.track }}/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: 합격한 배포본만 보관
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mindlogic-${{ matrix.track }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tracks/${{ matrix.track }}/deploy/out/
+          if-no-files-found: error
+          retention-days: 14
+      - name: 내부망 담당자용 편집기 보관
+        if: success() && matrix.track == 'internal'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: author-internal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: authoring/internal/catalog-editor.html
+          if-no-files-found: error
+          retention-days: 14

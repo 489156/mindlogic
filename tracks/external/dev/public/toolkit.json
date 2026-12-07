@@ -1,0 +1,10 @@
+[
+ {"name":"github.dev","stage":"기획","status":"웹 편집","use":"Windows 브라우저로 개발 원본을 수정하고 변경 제안을 만들어요.","limit":"웹 편집기에 실행기는 없어요. 빌드와 브라우저 시험은 Actions에서 수행해요.","url":"https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"},
+ {"name":"ECC verification-loop","stage":"검증","status":"지침 적용","use":"배포 전에 빌드·기능 시험·변경 검토 결과와 미검증 사항을 기록해요.","limit":"원본의 점검 방식을 이 저장소에 맞게 적용했어요. 전체 플러그인을 설치한 것은 아니에요.","url":"https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/verification-loop/SKILL.md"},
+ {"name":"Web Design Guidelines","stage":"설계","status":"지침 적용","use":"키보드 포커스·양식 라벨·모바일 줄바꿈과 오류 후 다음 행동을 검토해요.","limit":"자동 검사만으로 화면의 사용성을 승인하지 않아요.","url":"https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md"},
+ {"name":"Vite","stage":"패키징","status":"빌드 적용","use":"웹루트나 하위 폴더에 게시할 수 있게 상대 주소로 빌드하고 자산 이름에 해시를 붙여요.","limit":"개발 서버가 아니라 완성된 웹 폴더로 인수 시험을 해요.","url":"https://vite.dev/guide/static-deploy.html"},
+ {"name":"Rollup Plugin Visualizer","stage":"패키징","status":"빌드 적용","use":"웹판에 포함된 모듈을 보고서로 출력해 의도치 않은 의존성을 확인해요.","limit":"분석 보고서는 검수용이에요. 운영 웹 폴더에는 포함하지 않아요.","url":"https://github.com/btd/rollup-plugin-visualizer"},
+ {"name":"Playwright · Microsoft Edge","stage":"검증","status":"자동 검사","use":"Windows용 검사 작업이 Edge에서 검색과 목록 요청 실패·재시도를 확인해요.","limit":"호스팅 연결과 회사 브라우저 정책은 대상 사이트에서 추가 확인이 필요해요.","url":"https://playwright.dev/docs/browsers"},
+ {"name":"axe-core · Playwright","stage":"검증","status":"자동 검사","use":"펼친 결과의 접근성 규칙 위반을 검사하고 결과를 검수 파일에 남겨요.","limit":"한국어 스크린리더와 실제 입력기는 사람의 최종 확인이 필요해요.","url":"https://playwright.dev/docs/accessibility-testing"},
+ {"name":"IIS 정적 호스팅","stage":"배포","status":"서버 설정 제공","use":"승인된 Windows 웹 서버에 검증한 site 폴더를 연결하고 응답 헤더를 적용해요.","limit":"인증서와 HTTPS 바인딩, 공개 범위는 운영자가 대상 사이트에서 설정해요.","url":"https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/"}
+]

@@ -1,47 +1,49 @@
-# mindlogic | 웹에서 만들고, 내부망에서 파일로 실행하기
+# mindlogic | Windows 내부망·외부망 개발과 배포
 
-**사용자는 온라인 브라우저에서만 개발하고, 사용 부서는 인터넷·설치·로컬 서버 없이 파일을 더블클릭해 실행한다.** 이 조건이라면 소형 계산기·검색 도구는 HTML 한 파일로 시작한다. 매뉴얼·용어집은 TiddlyWiki, 분기형 교육은 Twine을 먼저 비교한다. 여러 사람이 같은 원장을 고치거나 변경 이력을 독립적으로 입증해야 한다면, 단일 파일을 운영 원장으로 채택하기 전에 구조부터 다시 결정한다.
+**같은 안내서를 내부망에는 HTML 한 파일로, 외부망에는 HTTPS 사이트로 전달한다.** Windows 사용자는 프로그램 설치나 터미널 없이 두 경로를 사용할 수 있다. 예제로 제공하는 안내서에서는 도구를 검색하고, 적용 단계로 거르고, 사용 근거와 한계를 펼쳐 볼 수 있다.
 
-## 조사 결과와 사용 순서
-
-2026-12-07 재조사. **7개 영역, 67개 비교 항목, 근거 문서 97건**. 항목은 목적이 같은 도구를 묶은 비교 단위다. 근거에는 원작자 문서·규격·디렉터리가 포함된다. 도구마다 웹 채팅에서 읽을 수 있는지, 별도 실행기가 필요한지, 내부망 결과물에 동봉하는지를 나눴다.
-
-| 지금 결정할 일 | 열어 볼 자료 | 얻는 결과 |
+| 구분 | 내부망: 파일을 받는 사람 | 외부망: 주소로 접속하는 사람 |
 |---|---|---|
-| 어떤 도구를 채택할까? | [전체 카탈로그](docs/catalog.md) · [Excel용 도구 목록](docs/catalog.csv) | 도구별 선택 이유·필요 환경·제외 조건·원문 링크 |
-| 무엇을 확인한 근거인가? | [원문 대장 CSV](docs/sources.csv) | 출처 ID·확인일·원문 주소·조회한 응답의 SHA-256 |
-| 내부망 반입을 승인해도 될까? | [엔터프라이즈 인수 판정표](docs/acceptance.md) | 담당자·시험 방법·합격 증거·보류 조건 |
-| 실제로 어디까지 실행해 봤나? | [오프라인 실행 기록](docs/offline-check.md) | TiddlyWiki 한글 입력 → HTML 저장 → 새 환경 복원 결과와 한계 |
+| 개발 원본 | [내부망 개발](tracks/internal/dev/README.md) — 목록은 HTML 안에 포함. 승인 반입한 편집기로 오프라인 내용 수정 가능 | [외부망 개발](tracks/external/dev/README.md) — Windows의 브라우저에서 원본 수정, 목록은 같은 사이트의 JSON으로 조회 |
+| 배포 단위 | [내부망 배포](tracks/internal/deploy/README.md) — `offline/index.html` 한 개. 개발 편집기는 담당자에게만 별도 전달 | [외부망 배포](tracks/external/deploy/README.md) — `site/` 폴더. Windows IIS 또는 선택형 GitHub Pages |
+| 개발 지침 | [내부망용 스킬](.github/skills/internal-singlefile/SKILL.md): 파일 정책, 원본, 반입·회수 | [외부망용 스킬](.github/skills/external-static-web/SKILL.md): 상대 경로, 목록 오류·재시도, 게시·롤백 |
+| 배포 전 판정 | 캐시 없는 오프라인 첫 실행, 외부 요청 0, HTML 한 개, 편집본 재열기 | HTTPS 하위 경로, 같은 출처의 요청, 검색·실패·복구, 게시 파일 선별 |
 
-### 지정 4종: 지금 쓸 것과 보류할 것
+## 처음 사용할 때: Windows 브라우저에서 세 단계
 
-| 후보 · 원문 | 이번 판정 | 가장 유용한 사용법 |
-|---|---|---|
-| [grill-me](https://github.com/mattpocock/skills/blob/b2fb44151ea2afdfc7a15b5928eff495285e2dc4/skills/productivity/grill-me/SKILL.md) + [grilling](https://github.com/mattpocock/skills/blob/b2fb44151ea2afdfc7a15b5928eff495285e2dc4/skills/productivity/grilling/SKILL.md) | **채택: 실제 질문 지침을 함께 사용.** 시작 파일만 복사하면 `grilling` 호출만 남는다. | 사용자 수, 원본의 위치, 복원 책임, 사내 브라우저 정책을 먼저 결정한다. 연동 없는 웹에서는 명세를 대화 안에 출력한다. |
-| [ECC](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md) | **선별 채택.** `coding-standards`·`verification-loop`를 읽는 것과 실제 훅·테스트를 실행하는 것을 구분한다. | 예를 들어 복원 기능을 바꿀 때 변경 전후 코드, 실패 시 기존 데이터 보존, 테스트 실행 근거만 요구한다. |
-| [REA](https://github.com/morluto/rea/blob/8bbe10baf194e17e862ebf73373afadaa86e081d/README.md) | **기본 구성에서 제외.** 원형 분석에 로컬 실행 환경이 필요하다. | 승인된 기존 프로그램의 동작을 명세화할 때 ‘관찰 사실 / 추정 / 미확인’ 기록 방식만 참고한다. |
-| [Ponytail](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/AGENTS.md) | **채택: 구현 단순화 지침.** 최소 코드의 기준은 기능이 온전히 남는지다. | 새 라이브러리를 추가하기 전에 기본 브라우저 기능으로 해결할 수 있는지 묻는다. 복구·입력 검증·키보드 조작은 남긴다. |
+1. **고치기** — 저장소에서 `.` 키로 웹 편집기를 연다. 위 표의 `개발`에서 해당 트랙의 도구 목록을 선택해 바꾼 뒤 작업 브랜치로 커밋하고 변경 제안(PR)을 만든다. 공통 검색·화면은 [shared](shared)에서 관리한다. `github.dev` 자체에서는 코드를 실행하지 않는다.
+2. **검증본 받기** — PR의 **Checks**에서 `internal · Windows Edge`, `external · Windows Edge` 결과를 확인한다. 또는 기본 브랜치의 **[Actions → 두 트랙 검증 및 패키징](https://github.com/489156/mindlogic/actions/workflows/two-track.yml) → Run workflow**에서 `both`, `internal`, `external` 중 하나를 고른다. 성공한 실행 하단 **Artifacts**에서 `mindlogic-<트랙>-…`와 같은 실행의 `evidence-<트랙>-…`를 받는다. 내부망 내용을 직접 고칠 담당자만 `author-internal-…`도 받는다.
+3. **전달하기** — 내부망은 승인된 경로로 반입한 파일을 더블클릭한다. 외부망은 검증한 폴더를 IIS에 연결하거나, 공개가 승인된 곳에서 별도 **[외부망 웹 게시](https://github.com/489156/mindlogic/actions/workflows/publish-external.yml)** 작업을 실행한다. 검증 작업은 사이트를 게시하지 않는다. 현재 앱은 읽기 전용이며 공유 원장·사용자 계정·검색 기록이 없다.
 
-## 업무별 권장 경로
+## 무엇을 실제로 적용했나
 
-| 결과물이 필요한 상황 | 우선 선택 | 전환 기준 |
-|---|---|---|
-| 검색 가능한 온보딩 문서·업무 매뉴얼 | **TiddlyWiki** 단일 HTML. 최종 사용자는 사본을 열고, 편집자는 변경한 사본을 별도 저장 | 모두가 같은 최신판을 열어야 하면 배포 담당자·버전 표시·구버전 회수 절차 필요 |
-| 선택에 따라 다음 단계가 달라지는 연수·사례 실습 | **Twine** 웹 편집기에서 `Publish to File` | 전 직원 이수 현황을 중앙 수집해야 하면 파일만으로 완결되지 않음 |
-| 계산기·표 조회·1인용 입력/출력 | **바닐라 HTML + 동봉 데이터 + 명시적 파일 내보내기/불러오기** | XLSX 서식 필요 시 ExcelJS, CSV면 Papa Parse, SQL이 실제로 필요할 때만 sql.js 등 추가 |
-| 복잡한 화면·반복 배포 | **승인된 원격 빌드 + vite-plugin-singlefile + 최종 파일 검증** | 회사가 원격 빌드를 허용하지 않으면 웹에서 직접 생성한 파일 사용. 빌드 성공이어도 폰트·WASM·Worker 별도 검증 |
-| 동시 수정·직무 분리·중앙 감사가 필수 | **단일 파일은 열람·시뮬레이션·입출력 보조 도구로 한정** | 신원 확인·승인·원본 보관은 승인된 내부 시스템에서 수행. 실행 파일 설치까지 허용되는 경우에만 데스크톱 포장 검토 |
+| 목적 | 채택 및 결과 |
+|---|---|
+| 요구 확인·검토 | 내부망에 `grilling`·Ponytail, 외부망에 ECC `verification-loop`·Web Design Guidelines의 판정 방식을 반영했다. 각 스킬 파일에는 입력, 작업 순서, 결과 기록 양식이 있다. 일반 웹 채팅에서는 본문을 복사해서 쓴다. |
+| 내부망 패키징 | Vite + `vite-plugin-singlefile`로 실행 코드·스타일·도구 목록을 HTML에 내장한다. 실행 코드와 스타일의 지문으로 정책을 만들고 글꼴·목록을 밖에서 불러오지 않는다. |
+| 외부망 패키징 | Vite가 상대 경로와 해시 자산을 생성하고 `rollup-plugin-visualizer`가 번들 분석표를 별도 보관한다. `web.config`는 IIS용이며 Pages에는 올리지 않는다. |
+| 검증·인계 | Playwright + axe-core가 최종 배포본을 시험한다. `manifest.json`은 바이트 크기·SHA-256·원본 식별, `check.json`은 환경·기능 시험 결과, `bundle.json`은 외부망 모듈 분석에 사용한다. |
 
-## 기본 조합: 한 단계에 한 가지 목적
+**적용 범위와 근거:** [도구 → 적용 파일 → 시험 → 원문 대응표](docs/toolchain.md) · [두 트랙 인수·증거 기록](docs/acceptance.md).
 
-1. **명세** — `grilling`으로 업무 결정을 확정하고 대상·범위 밖·오류 시 결과·인수 시험을 한 장에 남긴다.
-2. **윤문** — `UX Writing Skill`로 버튼·오류 문구 작성 → `Humanizer` 또는 `Stop Slop` 중 하나로 군더더기 제거 → 한국어는 KRDS 오류 패턴, 영문은 Microsoft 스타일 가이드로 대조한다. 정책의 숫자·단위·예외·의무 표현은 수정 전후를 비교한다.
-3. **디자인** — 표 중심의 업무는 Carbon 또는 Fluent 중 하나를 기준으로 정한다. `Impeccable`로 빈 상태·오류·긴 번역·인쇄를 검토한다. 같은 카드 여러 개보다 사용자가 자주 비교하는 열을 한 표에 놓는다.
-4. **구현** — `Ponytail`로 의존성을 줄이고, `Cursor deslop`은 바뀐 부분에만 적용한다. 실패 처리·백업 복원은 간소화 전후 동일한 시험을 통과해야 한다.
-5. **인수** — 원격 환경이 있으면 Playwright·axe-core로 반복 검사한다. 최종 승인은 회사 정책이 적용된 PC에서 최초 열기·한글 입력·백업 복원·키보드 조작을 직접 수행한 결과로 내린다.
+**Windows 검증:** [Edge에서 두 트랙 모두 통과한 실행](https://github.com/489156/mindlogic/actions/runs/47918254547/attempts/2). 내부망은 통신 없이 편집본을 다시 열었고, 외부망은 HTTPS 목록 요청이 실패한 뒤 재시도로 복구했다. 실행 결과와 배포 ZIP은 해당 실행의 **Artifacts**에서 확인한다.
 
-### 웹 AI에 바로 전달할 작업 지시문
+## 저장소 구조
 
-> 이 도구를 쓰는 사람, 업무의 원본 파일, 실패했을 때 유지해야 할 값을 먼저 확인해 주세요. 사용자는 웹 브라우저만 쓰며, 결과물은 첫 실행부터 `file://`에서 작동해야 합니다. CDN·원격 API·텔레메트리·외부 폰트를 사용하지 마세요. 실데이터 없이 합성 예시로 작업하세요. 저장이 필요하면 어떤 파일이 원본인지 표시하고, 덮어쓰기 전에 미리보기와 복원 방법을 제공하세요. UI 문구는 사용자가 취할 다음 행동을 쓰고, 윤문 시 숫자·의무·예외는 보존하세요. 결과는 ‘직접 확인한 동작 / 근거 문서만 확인한 항목 / 사내 PC에서 확인할 항목’으로 나눠 주세요.
+```text
+tracks/internal/dev/      단일 파일 개발 원본·목록 편집기 원본
+tracks/internal/deploy/   파일 수·용량·통신 정책 / 생성물 out/offline/
+tracks/external/dev/      웹 개발 원본·같은 사이트에 둘 목록
+tracks/external/deploy/   IIS 응답 헤더·게시 절차 / 생성물 out/site/
+shared/                   두 판에 공통인 검색·필터·표시
+ops/                      포장·지문 생성, 배포본·편집기·HTTPS 검사
+.github/skills/           환경별 작업 지침 2종
+.github/workflows/        검증·산출물 전달 / 선택형 외부망 게시
+docs/                     채택 근거·원문 대장·인수 기록
+```
 
-**검증 범위:** 공개 자료를 재조회했고, 별도 모델(Claude Sonnet 5.5)로 인수 시험의 누락 가능성을 교차 검토했다. 모델 의견을 제품 기능의 근거로 쓰지 않았다. TiddlyWiki 한 경로를 Linux Chromium에서 직접 시험했다. 그 외 라이브러리의 `file://` 호환이나 회사 정책 준수를 일괄 보증하지 않는다.
+`out/`, `authoring/`, `evidence/`는 실행할 때 생성한다. 서로 다른 트랙의 산출물을 덮어쓰지 않는다. 재현에 필요한 정확한 버전은 [잠금 파일](package-lock.json)에 있다. 사내 관리형 Windows 정책·실제 한글 입력기·인증서와 공개 범위는 대상 PC와 운영 사이트에서 별도 인수한다.
+
+### 기존 조사 자료
+
+[기존 마스터 가이드 보존본](docs/offline-research.md) · [7개 영역 67개 도구 비교](docs/catalog.md) · [도구 CSV](docs/catalog.csv) · [97개 원문 근거](docs/sources.csv) · [TiddlyWiki 오프라인 실험](docs/offline-check.md). 비교 후보가 모두 이 앱에 설치된 것은 아니다.

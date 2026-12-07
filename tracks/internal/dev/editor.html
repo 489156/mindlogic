@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>내부망 목록 편집기 · mindlogic</title>
+<style>:root{font:1rem/1.72 Pretendard,'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;color:#192b40;background:#f4f7fa}main{max-width:52rem;margin:2rem auto;padding:1rem}h1{line-height:1.25}label,strong{font-weight:700}textarea{width:100%;box-sizing:border-box;min-height:24rem;padding:.8rem;font:1rem/1.5 monospace}button{font:inherit;padding:.35rem .75rem;margin:.4rem .3rem .2rem 0;color:#173c58;background:white;border:1px solid #789;border-radius:3px}button:focus-visible,textarea:focus-visible{outline:3px solid #075885}p{overflow-wrap:anywhere}</style></head>
+<body><main><p>mindlogic · 유지보수 담당자용</p><h1>내부망 목록 편집기</h1><p>아래에서 도구 정보를 고친 뒤 HTML 사본을 저장하세요. 편집기는 내용을 보관하지 않아요. 다음 정식판에 반영하려면 원본용 JSON도 별도로 저장하세요.</p>
+<label for="data">도구 목록 (JSON)</label><textarea id="data" name="catalog" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea><p id="hint">따옴표 안의 이름·단계·상태·용도·확인할 점·출처를 수정하세요. 항목 사이는 쉼표로 구분해요.</p>
+<button type="button" id="export-html">수정본 HTML 저장</button><button type="button" id="export-data">원본용 JSON 저장</button><p id="result" role="status"></p></main>
+<script type="application/octet-stream" id="base">@@TEMPLATE@@</script><script>
+const find=id=>document.getElementById(id), message=text=>{find('result').textContent=text};
+const base=new TextDecoder().decode(Uint8Array.from(atob(find('base').textContent),c=>c.charCodeAt(0)));
+const island=/(<script id="directory" type="application\/json">)([\s\S]*?)(<\/script>)/;
+const fields=['name','stage','status','use','limit','source'];
+find('data').value=JSON.stringify(JSON.parse(base.match(island)[2]),null,2);
+function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function output(format){try{
+  const rows=JSON.parse(find('data').value);
+  if(!Array.isArray(rows)||!rows.length)throw Error('한 항목 이상 입력해 주세요.');
+  rows.forEach((r,i)=>{if(!r||fields.some(k=>typeof r[k]!=='string'||!r[k].trim())||Object.keys(r).some(k=>!fields.includes(k)))throw Error(`${i+1}번째 항목의 여섯 필드와 내용을 확인해 주세요.`);});
+  const data=JSON.stringify(rows).replaceAll('<','\\u003c');
+  const file=new Blob([base.replace(island,(_,open,old,close)=>open+data+close)],{type:'text/html;charset=utf-8'});
+  if(file.size>@@MAX_BYTES@@)throw Error('배포 한도를 초과했어요. 목록을 줄여 주세요.');
+  if(format==='html')save(file,'mindlogic-internal.html');else save(new Blob([JSON.stringify(rows,null,2)+'\n'],{type:'application/json'}),'toolkit.json');
+  message(`${rows.length}개 항목의 다운로드를 요청했어요. 파일을 열어 내용과 반입 승인 여부를 확인하세요.`);
+}catch(e){message(e instanceof SyntaxError?'목록을 읽을 수 없어요. 쉼표·대괄호·따옴표를 확인해 주세요.':e.message);}}
+find('export-html').onclick=()=>output('html');find('export-data').onclick=()=>output('json');
+</script></body></html>
